@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Sparkle by Fiona — Beauty & Makeup Studio · Gulshan 2, Dhaka</title>
+<meta name="description" content="Sparkle by Fiona — premium beauty & makeup studio in Gulshan 2, Dhaka. Facials, hair, bridal makeup, nails, spa and exclusive VIP packages." />
+<meta name="theme-color" content="#0F0D0B" />
+<meta name="color-scheme" content="light" />
+
+<!-- Favicon (SF Logo) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F0E3C1'/%3E%3Cstop offset='1' stop-color='%23C5A15D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230F0D0B'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='32' font-weight='600' fill='url(%23g)' letter-spacing='-1'%3ESF%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=560&q=60&fm=webp" fetchpriority="high" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap">
+
+<style>
+/* ============ ROOT & RESET ============ */
+:root{
+  --ink:#0F0D0B;--ink-2:#1A1410;--espresso:#241C18;--brown:#3B2E27;
+  --champagne:#EAD8B9;--cream:#F5E9D6;--ivory:#FDFAF5;--ivory-2:#F8F0E3;
+  --gold:#C5A15D;--gold-soft:#D4B876;--gold-deep:#A17A3A;--gold-light:#E5D5A8;
+  --pink:#E8A5B8;--pink-soft:#F2C4D2;--pink-deep:#C77A92;
+  --line:rgba(197,161,93,.20);
+  --muted:rgba(36,28,24,.66);
+  --on-dark:rgba(253,250,245,.92);
+  --on-dark-muted:rgba(253,250,245,.62);
+  --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans:'Inter', system-ui, -apple-system, sans-serif;
+  --script:'Italianno', cursive;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --shadow-1:0 1px 2px rgba(50,35,22,.05), 0 2px 8px rgba(50,35,22,.05);
+  --shadow-2:0 4px 14px rgba(50,35,22,.07), 0 14px 34px -14px rgba(50,35,22,.14);
+  --shadow-3:0 8px 26px rgba(50,35,22,.09), 0 26px 52px -18px rgba(50,35,22,.20);
+  --shadow-4:0 18px 44px rgba(50,35,22,.12), 0 44px 88px -26px rgba(50,35,22,.26);
+  --grad-gold:linear-gradient(135deg, #E5D5A8 0%, #D4B876 40%, #C5A15D 100%);
+  --grad-gold-soft:linear-gradient(135deg, #F0E3C1 0%, #E5D5A8 50%, #D4B876 100%);
+  --grad-pink:linear-gradient(135deg, #F2C4D2 0%, #E8A5B8 50%, #C77A92 100%);
+  --grad-dark:linear-gradient(135deg, #2A211B 0%, #1A1410 60%, #0F0D0B 100%);
+  --grad-card:linear-gradient(180deg, #FFFFFF 0%, #FDFAF5 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ivory);color:var(--espresso);font-family:var(--sans);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:16px;text-rendering:optimizeLegibility;overscroll-behavior-y:contain}
+body.no-scroll{overflow:hidden;position:fixed;width:100%;left:0;right:0;top:var(--scroll-y,0)}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.025em;color:var(--ink)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+@media(max-width:640px){.wrap{padding:0 18px}}
+
+.scroll-bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--grad-gold);z-index:200;transition:width .08s linear}
+
+/* ============ NAV ============ */
+.nav-wrap{position:fixed;top:14px;left:0;right:0;z-index:100;display:flex;justify-content:center;pointer-events:none;transition:top .3s var(--ease);padding:0 14px}
+.nav-wrap.scrolled{top:8px}
+.nav{
+  pointer-events:auto;display:flex;align-items:center;justify-content:space-between;
+  width:100%;max-width:1240px;padding:7px 7px 7px 8px;border-radius:999px;
+  background:linear-gradient(180deg, rgba(255,255,255,.75) 0%, rgba(253,248,238,.65) 100%);
+  backdrop-filter:saturate(200%) blur(28px);-webkit-backdrop-filter:saturate(200%) blur(28px);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 1px 0 rgba(255,255,255,.95) inset, 0 -1px 0 rgba(212,184,118,.22) inset, 0 16px 44px -20px rgba(197,161,93,.30), 0 2px 6px -2px rgba(50,35,22,.06);
+  position:relative;transition:box-shadow .3s,background .3s;
+}
+.nav::after{content:"";position:absolute;top:1px;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);border-radius:1px;pointer-events:none}
+.nav-wrap.scrolled .nav{background:linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(253,248,238,.76) 100%);box-shadow:0 1px 0 rgba(255,255,255,.95) inset, 0 -1px 0 rgba(212,184,118,.28) inset, 0 20px 52px -18px rgba(197,161,93,.40), 0 2px 6px -2px rgba(50,35,22,.08)}
+
+/* Logo Layout */
+.nav-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;padding:2px;border-radius:999px}
+.logo-tile{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg, #3A2E24 0%, #241C18 60%, #171210 100%);
+  display:grid;place-items:center;flex-shrink:0;
+  box-shadow:0 4px 12px -3px rgba(50,35,22,.55), 0 0 0 1px rgba(212,184,118,.35) inset;
+  position:relative;overflow:hidden;
+}
+.logo-tile::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%, rgba(229,213,168,.25), transparent 60%);pointer-events:none}
+.logo-tile span{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:-.02em;color:var(--champagne);line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.4);position:relative;z-index:1}
+@media(max-width:960px){.logo-tile{width:38px;height:38px;border-radius:10px}.logo-tile span{font-size:16px}}
+.nav-name{display:flex;flex-direction:column;line-height:1.05;padding-top:1px}
+.nav-name b{font-family:var(--serif);font-size:16px;letter-spacing:.01em;color:var(--ink);font-weight:500;display:flex;align-items:baseline;gap:4px}
+.nav-name b .gold{color:var(--gold-deep);font-style:italic;font-weight:500}
+.nav-name span{font-size:8px;letter-spacing:.24em;color:var(--brown);margin-top:3px;font-weight:500;opacity:.75}
+@media(max-width:960px){.nav-name b{font-size:14px}.nav-name span{font-size:7.5px;letter-spacing:.2em}}
+@media(max-width:400px){.nav-name b{font-size:12px}.nav-name span{display:none}}
+
+.nav-links{display:flex;gap:2px;list-style:none;padding:4px;background:linear-gradient(180deg, rgba(253,248,238,.85), rgba(250,242,225,.75));border-radius:999px;border:1px solid rgba(229,213,168,.5)}
+.nav-links a{display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;color:var(--espresso);font-size:12px;font-weight:500;white-space:nowrap;transition:all .25s var(--ease)}
+.nav-links a:hover,.nav-links a.active{background:linear-gradient(135deg, rgba(229,213,168,.7), rgba(212,184,118,.55));color:var(--ink);font-weight:600}
+.nav-cta{display:inline-flex;align-items:center;gap:.4rem;padding:9px 16px;border-radius:999px;background:var(--grad-dark);color:var(--ivory);font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;flex-shrink:0;box-shadow:0 6px 14px -8px rgba(50,35,22,.5), 0 0 0 1px rgba(212,184,118,.25) inset;transition:transform .2s}
+.nav-cta:hover{transform:translateY(-1px)}
+.nav-burger{display:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg, #3A2E24 0%, #241C18 60%, #171210 100%);color:var(--champagne);align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s;box-shadow:0 4px 14px -6px rgba(50,35,22,.5), 0 0 0 1px rgba(212,184,118,.25) inset}
+.nav-burger:active{transform:scale(.92)}
+@media(max-width:960px){.nav-links,.nav-cta{display:none}.nav-burger{display:flex}.nav{padding:5px 5px 5px 6px}}
+
+/* ============ DRAWER ============ */
+.drawer{position:fixed;inset:0;z-index:150;background:rgba(15,13,11,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease, visibility 0s linear .25s;display:flex;align-items:flex-end;justify-content:center}
+.drawer.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease, visibility 0s linear 0s}
+.drawer-panel{width:100%;max-width:520px;background:linear-gradient(180deg,var(--ivory) 0%,var(--ivory-2) 100%);border-radius:28px 28px 0 0;padding:10px 10px calc(20px + env(safe-area-inset-bottom));border-top:1px solid rgba(229,213,168,.6);box-shadow:0 -20px 60px -20px rgba(50,35,22,.4);transform:translate3d(0,100%,0);transition:transform .38s var(--ease-out);max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+@media(min-width:720px){.drawer{align-items:center;padding:40px 20px}.drawer-panel{border-radius:28px;padding:16px;max-width:420px;transform:translate3d(0,20px,0) scale(.96);border:1px solid rgba(229,213,168,.6)}}
+.drawer.open .drawer-panel{transform:translate3d(0,0,0) scale(1)}
+.drawer-handle{width:44px;height:4px;border-radius:4px;background:rgba(197,161,93,.3);margin:6px auto 10px}
+@media(min-width:720px){.drawer-handle{display:none}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:4px 12px 14px;border-bottom:1px solid var(--line)}
+.drawer-head b{font-family:var(--serif);font-size:17px;color:var(--ink);font-weight:500}
+.drawer-close{width:36px;height:36px;border-radius:50%;background:rgba(197,161,93,.12);color:var(--ink);display:grid;place-items:center;font-size:15px;transition:background .15s}
+.drawer-close:active{background:rgba(197,161,93,.22)}
+.drawer-panel a{display:flex;justify-content:space-between;align-items:center;padding:16px 14px;border-radius:14px;font-family:var(--serif);font-size:18px;color:var(--ink);border-bottom:1px solid rgba(197,161,93,.10);transition:background .15s,transform .15s}
+.drawer-panel a:active{background:rgba(197,161,93,.14);transform:scale(.98)}
+.drawer-panel a span{font-size:11px;letter-spacing:.1em;opacity:.4;font-family:var(--sans);font-weight:500}
+.drawer-panel a.primary{margin-top:10px;background:var(--grad-dark);color:var(--ivory);text-align:center;justify-content:center;border:none;box-shadow:0 10px 24px -12px rgba(50,35,22,.5)}
+.drawer-panel a.primary:active{transform:scale(.98)}
+.drawer.open .drawer-panel a{animation:drawerItem .4s var(--ease-out) backwards}
+.drawer.open .drawer-panel a:nth-child(3){animation-delay:.04s}
+.drawer.open .drawer-panel a:nth-child(4){animation-delay:.08s}
+.drawer.open .drawer-panel a:nth-child(5){animation-delay:.12s}
+.drawer.open .drawer-panel a:nth-child(6){animation-delay:.16s}
+.drawer.open .drawer-panel a:nth-child(7){animation-delay:.20s}
+@keyframes drawerItem{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ============ HERO ============ */
+.hero{position:relative;padding:120px 0 60px;overflow:hidden;background:radial-gradient(1100px 600px at 82% -10%, rgba(234,216,185,.72) 0%, transparent 55%),radial-gradient(800px 500px at 15% 105%, rgba(232,165,184,.32) 0%, transparent 58%),radial-gradient(500px 300px at 50% 40%, rgba(255,245,225,.35) 0%, transparent 60%),var(--ivory)}
+@media(min-width:960px){.hero{padding:150px 0 90px}}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;position:relative;z-index:2}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:60px}}
+.hero h1{font-size:clamp(38px,9vw,96px);margin-top:0;font-weight:400;letter-spacing:-.04em;line-height:.95}
+.hero h1 .accent{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-style:italic;display:inline-block}
+.hero h1 .pink{background:var(--grad-pink);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-style:italic;display:inline-block}
+.hero p.lead{margin-top:22px;max-width:520px;color:var(--muted);font-size:15px;line-height:1.68}
+@media(min-width:640px){.hero p.lead{font-size:16.5px;margin-top:28px}}
+.hero-actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:13px 22px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.03em;transition:transform .15s,box-shadow .25s,background .25s,color .25s;min-height:46px;position:relative;overflow:hidden}
+.btn svg{transition:transform .25s var(--ease);flex-shrink:0}
+.btn:hover svg{transform:translateX(4px)}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--grad-dark);color:var(--ivory);box-shadow:0 12px 28px -12px rgba(50,35,22,.55), 0 0 0 1px rgba(212,184,118,.2) inset}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,253,248,.6);color:var(--ink);border:1px solid rgba(197,161,93,.3)}
+.btn-ghost:hover{border-color:var(--gold);background:linear-gradient(135deg,rgba(229,213,168,.4),rgba(212,184,118,.3))}
+.btn-gold{background:var(--grad-gold);color:var(--ink);box-shadow:0 8px 24px -8px rgba(197,161,93,.42), 0 0 0 1px rgba(255,255,255,.4) inset}
+.btn-gold:hover{background:var(--grad-gold-soft);transform:translateY(-2px)}
+/* WhatsApp button matched to palette */
+.btn-wa{background:var(--grad-dark);color:var(--gold-light);border:1.5px solid rgba(212,184,118,.5);box-shadow:0 10px 26px -10px rgba(50,35,22,.6), 0 0 0 1px rgba(212,184,118,.25) inset;font-weight:600;letter-spacing:.04em}
+.btn-wa:hover{background:linear-gradient(135deg, #3A2E24 0%, #241C18 60%, #171210 100%);border-color:var(--gold);transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(50,35,22,.7), 0 0 0 1px rgba(212,184,118,.45) inset}
+.btn-wa svg{fill:var(--gold-light)}
+.hero-visual{position:relative;aspect-ratio:4/5;max-height:560px;width:100%;max-width:440px;margin:0 auto}
+@media(min-width:960px){.hero-visual{max-height:620px;max-width:none}}
+.hero-img{position:absolute;inset:0;border-radius:36px 36px 140px 36px;overflow:hidden;box-shadow:var(--shadow-4), 0 0 0 1px rgba(229,213,168,.3);background:var(--cream)}
+@media(min-width:640px){.hero-img{border-radius:44px 44px 180px 44px}}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-float{position:absolute;background:linear-gradient(180deg,rgba(255,253,248,.96),rgba(253,248,238,.94));border-radius:16px;padding:10px 14px;border:1px solid rgba(255,255,255,.85);box-shadow:var(--shadow-2), 0 0 0 1px rgba(229,213,168,.2);display:flex;align-items:center;gap:10px;z-index:3}
+.hero-float.top{top:16px;left:-8px}
+.hero-float.bottom{bottom:20px;right:-6px}
+@media(min-width:640px){.hero-float{padding:14px 18px;border-radius:20px;gap:12px}.hero-float.top{top:24px;left:-24px}.hero-float.bottom{bottom:32px;right:-16px}}
+.hero-float .ico{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-family:var(--serif);font-size:14px;font-weight:600}
+@media(min-width:640px){.hero-float .ico{width:38px;height:38px;font-size:16px}}
+.hero-float.top .ico{background:var(--grad-gold);color:var(--ink)}
+.hero-float.bottom .ico{background:var(--grad-pink);color:var(--ink)}
+.hero-float small{font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;display:block}
+.hero-float b{font-family:var(--serif);font-size:13px;color:var(--ink);font-weight:500}
+@media(min-width:640px){.hero-float small{font-size:9.5px}.hero-float b{font-size:15px}}
+
+/* ============ SECTIONS ============ */
+section.sec{padding:70px 0;position:relative;z-index:2}
+@media(min-width:960px){section.sec{padding:110px 0}}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 44px}
+@media(min-width:960px){.sec-head{margin:0 auto 64px}}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:.55rem;padding:6px 14px;border-radius:999px;background:linear-gradient(180deg,rgba(197,161,93,.14),rgba(197,161,93,.08));border:1px solid var(--line);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--brown);font-weight:600;margin-bottom:14px}
+.sec-eyebrow::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--grad-gold)}
+.sec-head h2{font-size:clamp(32px,6vw,68px);letter-spacing:-.035em;font-weight:400;line-height:1}
+.sec-head h2 em{font-style:italic;font-weight:400;color:var(--brown)}
+.sec-head h2 .pink{font-style:italic;background:var(--grad-pink);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sec-head p{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.65}
+@media(min-width:640px){.sec-head p{font-size:16px;margin-top:20px}}
+
+/* ============ SERVICE CATEGORIES ============ */
+.cats{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:560px){.cats{grid-template-columns:repeat(2,1fr);gap:18px}}
+@media(min-width:960px){.cats{grid-template-columns:repeat(3,1fr);gap:22px}}
+.cat-card{position:relative;border-radius:24px;overflow:hidden;background:var(--grad-card);border:1px solid rgba(197,161,93,.22);box-shadow:var(--shadow-1);transition:transform .35s var(--ease),box-shadow .35s;display:flex;flex-direction:column}
+@media(hover:hover){.cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-3)}}
+.cat-img{aspect-ratio:16/10;overflow:hidden;position:relative;background:var(--cream)}
+.cat-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+@media(hover:hover){.cat-card:hover .cat-img img{transform:scale(1.05)}}
+.cat-num{position:absolute;top:14px;left:14px;padding:5px 11px;border-radius:999px;background:rgba(15,13,11,.78);backdrop-filter:blur(8px);font-size:10px;letter-spacing:.18em;color:var(--gold-light);font-weight:600;border:1px solid rgba(229,213,168,.4)}
+.cat-body{padding:22px 20px 20px}
+.cat-body h3{font-family:var(--serif);font-size:22px;color:var(--ink);font-weight:500;letter-spacing:-.01em;line-height:1.15;margin-bottom:14px}
+.cat-list{list-style:none;display:grid;gap:8px}
+.cat-list li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;color:var(--espresso);line-height:1.4;padding-bottom:8px;border-bottom:1px dashed rgba(197,161,93,.18)}
+.cat-list li:last-child{border:none;padding-bottom:0}
+.cat-list li .svc{flex:1;min-width:0}
+.cat-list li .price{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--ink);flex-shrink:0;white-space:nowrap}
+.cat-cta{margin-top:16px;padding-top:14px;border-top:1px solid rgba(197,161,93,.15)}
+.cat-cta .sel-btn{font-size:11.5px;color:var(--gold-deep);font-weight:600;letter-spacing:.05em;text-transform:uppercase;display:inline-flex;align-items:center;gap:4px;padding:6px 0}
+.cat-cta .sel-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .2s}
+.cat-cta .sel-btn:hover svg{transform:translateX(3px)}
+
+/* ============ VIP PACKAGES ============ */
+.vip-section{position:relative;background:linear-gradient(180deg,var(--ivory) 0%,var(--cream) 50%,var(--ivory) 100%);overflow:hidden}
+.vip-section::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(197,161,93,.4),transparent)}
+.vip-section::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(197,161,93,.4),transparent)}
+.vip-wrap{display:grid;grid-template-columns:1fr;gap:26px;align-items:stretch}
+@media(min-width:880px){.vip-wrap{grid-template-columns:repeat(3,1fr);gap:28px}}
+.vip-card{position:relative;background:linear-gradient(180deg,#FFFDF8 0%,#FBF4E4 100%);border-radius:30px;padding:44px 28px 30px;border:1.5px solid rgba(197,161,93,.35);box-shadow:0 20px 40px -20px rgba(50,35,22,.15), 0 1px 0 rgba(255,255,255,.9) inset;transition:transform .4s var(--ease),box-shadow .4s;display:flex;flex-direction:column;overflow:visible}
+@media(hover:hover){.vip-card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -22px rgba(50,35,22,.22), 0 0 0 1.5px rgba(197,161,93,.55) inset}}
+.vip-card::before{content:"";position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:80%;height:6px;background:var(--grad-gold);border-radius:6px;opacity:0;transition:opacity .3s}
+@media(hover:hover){.vip-card:hover::before{opacity:1}}
+.vip-card.featured{background:linear-gradient(180deg,#FFF9EC 0%,#F6E6C8 100%);border-color:var(--gold);box-shadow:0 26px 52px -22px rgba(197,161,93,.35), 0 0 0 2px rgba(197,161,93,.4) inset}
+.vip-card.featured::before{opacity:1}
+.vip-badge{position:absolute;top:-16px;left:50%;transform:translateX(-50%);padding:7px 18px;border-radius:999px;background:var(--grad-gold);color:var(--ink);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;box-shadow:0 8px 20px -6px rgba(197,161,93,.6), 0 0 0 1px rgba(255,255,255,.5) inset;white-space:nowrap;z-index:2}
+.vip-icon{width:52px;height:52px;border-radius:16px;background:var(--grad-dark);color:var(--gold-light);display:grid;place-items:center;margin-bottom:16px;box-shadow:0 8px 20px -10px rgba(50,35,22,.5), 0 0 0 1px rgba(212,184,118,.4) inset}
+.vip-icon svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.vip-title{font-family:var(--serif);font-size:26px;font-weight:500;color:var(--ink);letter-spacing:-.02em;line-height:1.15;margin-bottom:6px}
+.vip-sub{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:14px}
+.vip-price{font-family:var(--serif);font-size:clamp(44px,8vw,54px);font-weight:600;color:var(--ink);letter-spacing:-.03em;line-height:1;margin:4px 0 18px;display:flex;align-items:flex-start;gap:4px}
+.vip-price small{font-size:13px;font-weight:500;color:var(--muted);margin-top:auto;margin-bottom:8px;margin-left:2px;font-family:var(--sans)}
+.vip-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(197,161,93,.4),transparent);margin-bottom:16px}
+.vip-list{list-style:none;display:grid;gap:11px;flex:1}
+.vip-list li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--espresso);line-height:1.5}
+.vip-list li .check{width:20px;height:20px;border-radius:50%;flex-shrink:0;background:var(--grad-dark);color:var(--gold-light);display:grid;place-items:center;font-size:10px;font-weight:700;margin-top:1px;box-shadow:0 2px 6px -2px rgba(50,35,22,.4)}
+.vip-card .btn{width:100%;margin-top:22px}
+
+/* ============ OFFER ============ */
+.offer{position:relative;padding:80px 0;overflow:hidden;background:radial-gradient(1200px 600px at 50% 0%, rgba(74,58,48,.55) 0%, transparent 55%),linear-gradient(180deg,#171210 0%, #0F0D0B 100%);color:var(--ivory);text-align:center}
+@media(min-width:960px){.offer{padding:120px 0}}
+.offer > *{position:relative;z-index:2}
+.offer-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,rgba(197,161,93,.22),rgba(197,161,93,.10));border:1px solid rgba(197,161,93,.4);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);font-weight:600}
+.offer-script{font-family:var(--script);font-size:clamp(48px,12vw,120px);background:linear-gradient(180deg,#F0E3C1 0%,#D4B876 40%,#C5A15D 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-top:22px}
+.offer-percent{font-family:var(--serif);font-weight:400;font-size:clamp(110px,28vw,320px);line-height:.82;letter-spacing:-.06em;background:linear-gradient(180deg,#F0E3C1 0%,#E5D5A8 25%,#D4B876 55%,#A17A3A 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-top:-10px}
+.offer-sub{font-size:clamp(12px,2vw,20px);letter-spacing:.36em;text-transform:uppercase;color:var(--champagne);margin-top:8px;font-weight:500}
+.offer .btn{margin-top:28px;background:var(--grad-gold);color:var(--ink);padding:15px 34px}
+
+/* ============ CONTACT ============ */
+.contact{background:radial-gradient(700px 500px at 90% 10%, rgba(74,58,48,.55), transparent 55%),linear-gradient(180deg,#171210 0%, #0F0D0B 100%);color:var(--ivory);padding:70px 0;position:relative;overflow:hidden}
+@media(min-width:960px){.contact{padding:110px 0}}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:40px;position:relative}
+@media(min-width:900px){.contact-grid{grid-template-columns:1fr 1.15fr;gap:60px}}
+.contact h2{color:var(--ivory);font-size:clamp(30px,5.5vw,60px);font-weight:400;letter-spacing:-.035em;line-height:1;margin-top:16px}
+.contact h2 em{font-style:italic;background:var(--grad-pink);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.contact .lead{color:var(--on-dark-muted);margin-top:16px;font-size:14px;max-width:400px;line-height:1.7}
+
+/* SF Contact Button */
+.sf-contact-btn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 18px 8px 8px;border-radius:999px;background:linear-gradient(180deg,#2A211B 0%,#1A1410 100%);border:1.5px solid rgba(212,184,118,.45);box-shadow:0 8px 22px -10px rgba(50,35,22,.6), 0 0 0 1px rgba(212,184,118,.2) inset;color:var(--ivory);cursor:pointer;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.sf-contact-btn:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 12px 28px -10px rgba(50,35,22,.7), 0 0 0 1px rgba(212,184,118,.4) inset}
+.sf-contact-btn:active{transform:scale(.98)}
+.sf-contact-btn .sf-logo{width:36px;height:36px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 0 1.5px rgba(212,184,118,.5);overflow:hidden}
+.sf-contact-btn .sf-logo svg{width:100%;height:100%}
+.sf-contact-btn .sf-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.sf-contact-btn .sf-text small{font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light);font-weight:600}
+.sf-contact-btn .sf-text b{font-family:var(--serif);font-size:14px;color:var(--ivory);font-weight:500;margin-top:2px}
+.sf-contact-btn .arrow{margin-left:2px;color:var(--gold-light);transition:transform .25s}
+.sf-contact-btn:hover .arrow{transform:translateX(3px)}
+.sf-contact-btn .arrow svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Fixed Social Icons */
+.social-row{display:flex;gap:12px;margin-top:18px;align-items:center;flex-wrap:wrap}
+.social-icon{width:44px;height:44px;border-radius:50%;display:inline-grid;place-items:center;transition:transform .25s var(--ease),box-shadow .25s;text-decoration:none;flex-shrink:0}
+.social-icon svg{width:22px;height:22px;fill:#fff;display:block}
+.social-icon.wa{background:linear-gradient(135deg,#25D366,#128C7E);box-shadow:0 4px 12px -4px rgba(37,211,102,.5)}
+.social-icon.wa:hover{transform:translateY(-3px);box-shadow:0 8px 18px -4px rgba(37,211,102,.65)}
+.social-icon.fb{background:linear-gradient(135deg,#1877F2,#0B5FCC);box-shadow:0 4px 12px -4px rgba(24,119,242,.5)}
+.social-icon.fb:hover{transform:translateY(-3px);box-shadow:0 8px 18px -4px rgba(24,119,242,.65)}
+
+.contact-info{margin-top:24px;display:grid;gap:12px}
+.contact-info div{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--on-dark-muted);line-height:1.6}
+.contact-info svg{width:17px;height:17px;flex-shrink:0;stroke:var(--gold-soft);fill:none;stroke-width:1.6;margin-top:2px}
+
+/* ============ APPOINTMENT FORM ============ */
+.contact-form{background:linear-gradient(180deg,rgba(253,250,245,.06),rgba(253,250,245,.03));border:1px solid rgba(197,161,93,.22);border-radius:24px;padding:22px}
+@media(min-width:640px){.contact-form{padding:32px;border-radius:32px}}
+.contact-form h3{color:var(--ivory);font-size:22px;margin-bottom:18px;font-weight:400;font-style:italic}
+.contact-form .field{margin-bottom:14px;position:relative}
+.contact-form label{display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin-bottom:7px}
+.contact-form label svg{width:12px;height:12px;stroke:var(--gold-soft);fill:none;stroke-width:2;opacity:.8}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:13px 16px;border-radius:12px;background:rgba(253,250,245,.06);border:1px solid rgba(197,161,93,.24);color:var(--ivory);font-family:inherit;font-size:16px;outline:none;transition:border-color .2s,background .2s;-webkit-appearance:none;appearance:none;min-height:48px}
+.contact-form textarea{min-height:80px;resize:vertical;padding-top:14px}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:rgba(253,250,245,.32)}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--gold-soft);background:rgba(253,250,245,.10);box-shadow:0 0 0 3px rgba(197,161,93,.12)}
+.contact-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4B876' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px;padding-right:40px}
+.contact-form select option{background:var(--ink);color:var(--ivory)}
+.contact-form button{width:100%;margin-top:8px}
+.contact-form .note{font-size:11px;color:rgba(253,250,245,.4);margin-top:10px;text-align:center;line-height:1.5}
+.field.error input,.field.error select{border-color:#ef4444!important}
+
+/* Custom Date Picker */
+.dp-wrap{position:relative}
+.dp-display{width:100%;min-height:52px;padding:13px 16px 13px 46px;border-radius:12px;background:rgba(253,250,245,.06);border:1px solid rgba(197,161,93,.24);color:var(--ivory);font-family:inherit;font-size:15px;font-weight:500;display:flex;align-items:center;cursor:pointer;transition:border-color .2s,background .2s;text-align:left}
+.dp-display:hover{background:rgba(253,250,245,.10);border-color:rgba(197,161,93,.4)}
+.dp-display:focus{outline:none;border-color:var(--gold-soft);background:rgba(253,250,245,.10);box-shadow:0 0 0 3px rgba(197,161,93,.12)}
+.dp-display.empty{color:rgba(253,250,245,.35)}
+.dp-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--gold-soft);fill:none;stroke-width:1.8;pointer-events:none;opacity:.85;z-index:1}
+.dp-chevron{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:rgba(253,250,245,.5);fill:none;stroke-width:2;pointer-events:none}
+.dp-popup{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:30;background:linear-gradient(180deg,#241C18 0%,#1A1410 100%);border:1px solid rgba(197,161,93,.4);border-radius:18px;padding:16px;box-shadow:0 24px 48px -12px rgba(0,0,0,.6);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:all .25s var(--ease-out)}
+.dp-popup.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.dp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:0 4px}
+.dp-title{font-family:var(--serif);font-size:17px;color:var(--ivory);font-weight:500}
+.dp-nav{width:32px;height:32px;border-radius:50%;background:rgba(197,161,93,.15);color:var(--gold-light);display:grid;place-items:center;cursor:pointer;transition:background .15s}
+.dp-nav:hover{background:rgba(197,161,93,.3)}
+.dp-nav:disabled{opacity:.3;cursor:not-allowed}
+.dp-nav svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.dp-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px}
+.dp-weekdays span{text-align:center;font-size:10px;letter-spacing:.1em;color:var(--gold-soft);font-weight:600;padding:6px 0;text-transform:uppercase}
+.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.dp-day{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:500;color:rgba(253,250,245,.85);cursor:pointer;transition:all .15s;border:none;background:transparent;font-family:inherit}
+.dp-day:hover:not(:disabled){background:rgba(197,161,93,.2);color:var(--ivory)}
+.dp-day.selected{background:var(--grad-gold);color:var(--ink);font-weight:700;box-shadow:0 4px 12px -4px rgba(197,161,93,.5)}
+.dp-day:disabled{opacity:.2;cursor:not-allowed}
+.dp-day.other-month{color:rgba(253,250,245,.2)}
+.dp-day.today{position:relative}
+.dp-day.today::after{content:"";position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--gold-soft)}
+.dp-footer{margin-top:14px;padding-top:14px;border-top:1px solid rgba(197,161,93,.2);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dp-footer .quick-btn{padding:7px 12px;border-radius:999px;background:rgba(197,161,93,.15);color:var(--gold-light);font-size:11px;font-weight:600;cursor:pointer;border:none;transition:all .15s}
+.dp-footer .quick-btn:hover{background:rgba(197,161,93,.3);color:var(--ivory)}
+
+/* Time picker */
+.time-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.time-chip{padding:12px 6px;border-radius:12px;background:rgba(253,250,245,.06);border:1px solid rgba(197,161,93,.24);color:rgba(253,250,245,.85);font-size:12px;font-weight:500;transition:all .15s;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center}
+.time-chip:hover{background:rgba(197,161,93,.15);color:var(--ivory);border-color:rgba(197,161,93,.4)}
+.time-chip.active{background:var(--grad-gold);color:var(--ink);border-color:var(--gold);font-weight:700;box-shadow:0 4px 12px -4px rgba(197,161,93,.5)}
+
+/* ============ FOOTER ============ */
+footer{background:linear-gradient(180deg,#0A0806 0%, #14100C 100%);color:rgba(253,250,245,.55);padding:50px 0 30px}
+@media(min-width:960px){footer{padding:70px 0 40px}}
+.foot-top{display:grid;grid-template-columns:1fr;gap:32px;padding-bottom:36px;border-bottom:1px solid rgba(197,161,93,.15)}
+@media(min-width:640px){.foot-top{grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding-bottom:50px}}
+@media(min-width:820px){.foot-top{grid-template-columns:1.5fr 1fr 1fr 1fr;gap:50px;padding-bottom:60px}}
+.foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.foot-logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg, #3A2E24 0%, #241C18 60%, #171210 100%);display:grid;place-items:center;flex-shrink:0;box-shadow:0 4px 12px -4px rgba(50,35,22,.6), 0 0 0 1px rgba(212,184,118,.35) inset;overflow:hidden;position:relative}
+.foot-logo::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%, rgba(229,213,168,.25), transparent 60%);pointer-events:none}
+.foot-logo span{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--champagne);line-height:1;position:relative;z-index:1}
+.foot-brand-text b{font-family:var(--serif);font-size:16px;color:var(--ivory);letter-spacing:.02em;font-weight:500}
+.foot-brand-text b .gold{color:var(--gold-soft);font-style:italic}
+.foot-brand-text span{display:block;font-size:8px;letter-spacing:.32em;color:var(--gold-soft);margin-top:4px;text-transform:uppercase;font-weight:500}
+.foot-desc{font-size:12.5px;line-height:1.7;max-width:280px}
+.foot-col h4{font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:14px;font-weight:600}
+.foot-col ul{list-style:none;display:grid;gap:10px;font-size:13px}
+.foot-col a:hover{color:var(--gold-soft)}
+.foot-bottom{padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11px;color:rgba(253,250,245,.3);letter-spacing:.05em}
+
+/* ============ FLOATING CHAT ============ */
+.chat-float{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));right:18px;z-index:50;width:56px !important;height:56px !important;max-width:56px !important;max-height:56px !important;border-radius:50%;background:linear-gradient(135deg, #3A2E24 0%, #241C18 60%, #171210 100%);display:grid;place-items:center;box-shadow:0 10px 26px -8px rgba(50,35,22,.7), 0 0 0 1px rgba(212,184,118,.3) inset, 0 0 0 3px rgba(253,250,245,.9);transition:transform .25s var(--ease),box-shadow .25s;text-decoration:none;overflow:hidden}
+@media(min-width:640px){.chat-float{width:60px !important;height:60px !important;max-width:60px !important;max-height:60px !important;bottom:22px;right:22px}}
+.chat-float:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 14px 32px -8px rgba(50,35,22,.8), 0 0 0 1px rgba(212,184,118,.5) inset, 0 0 0 3px rgba(253,250,245,.95)}
+.chat-float:active{transform:scale(.95)}
+.chat-float svg{width:26px !important;height:26px !important}
+.chat-float .bubble-fill{fill:var(--champagne)}
+.chat-float .bubble-stroke{stroke:var(--gold-deep);stroke-width:1.5;fill:none}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translate3d(0,20px,0);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+.reveal.in{opacity:1;transform:translate3d(0,0,0)}
+.reveal.d-1{transition-delay:.06s}
+.reveal.d-2{transition-delay:.12s}
+@keyframes heroRise{from{opacity:0;transform:translate3d(0,15px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.hr{opacity:0;animation:heroRise .5s var(--ease-out) forwards}
+.hr.d-1{animation-delay:.02s}
+.hr.d-2{animation-delay:.07s}
+.hr.d-3{animation-delay:.12s}
+.hr.d-4{animation-delay:.17s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal,.hr{opacity:1;transform:none;animation:none}}
+[id]{scroll-margin-top:90px}
+</style>
+</head>
+<body>
+
+<div class="scroll-bar" id="scrollBar"></div>
+
+<!-- NAV -->
+<div class="nav-wrap" id="navWrap">
+  <nav class="nav">
+    <a href="#top" class="nav-brand" aria-label="Sparkle by Fiona home">
+      <div class="logo-tile" aria-hidden="true"><span>SF</span></div>
+      <div class="nav-name">
+        <b>SPARKLE <span class="gold">by Fiona</span></b>
+        <span>BEAUTY &amp; MAKEUP STUDIO</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services" data-link="services">Services</a></li>
+      <li><a href="#vip" data-link="vip">VIP</a></li>
+      <li><a href="#offer" data-link="offer">Offer</a></li>
+      <li><a href="#contact" data-link="contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Book Now</a>
+    <button class="nav-burger" id="openDrawer" aria-label="Open menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+    </button>
+  </nav>
+</div>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="drawer-panel">
+    <div class="drawer-handle"></div>
+    <div class="drawer-head">
+      <b>Menu</b>
+      <button class="drawer-close" id="closeDrawer" aria-label="Close menu">✕</button>
+    </div>
+    <a href="#services" data-nav>Services <span>01</span></a>
+    <a href="#vip" data-nav>VIP Packages <span>02</span></a>
+    <a href="#offer" data-nav>Offer <span>03</span></a>
+    <a href="#contact" data-nav>Contact <span>04</span></a>
+    <a href="https://wa.me/8801650078928?text=Hello%20SPARKLE%20BY%20FIONA!%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="primary">Book via WhatsApp</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1 class="hr d-1">Look <span class="pink">Beautiful.</span><br>Feel <span class="accent">Confident.</span></h1>
+        <p class="lead hr d-2">Sparkle by Fiona — a premium beauty &amp; makeup studio in Gulshan 2, Dhaka. Facials, hair, bridal makeup, nails, spa and exclusive VIP packages.</p>
+        <div class="hero-actions hr d-3">
+          <a href="#contact" class="btn btn-primary">Book Appointment <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#vip" class="btn btn-ghost">View VIP Packages</a>
+        </div>
+      </div>
+      <div class="hero-visual hr d-2">
+        <div class="hero-img">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=560&q=60&fm=webp" alt="Sparkle by Fiona beauty studio interior" fetchpriority="high" width="560" height="700" decoding="async" />
+        </div>
+        <div class="hero-float top"><div class="ico">✦</div><div><small>Studio</small><b>Gulshan 2</b></div></div>
+        <div class="hero-float bottom"><div class="ico">★</div><div><small>Rating</small><b>5.0 / 5.0</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Our Services</div>
+      <h2>Luxury in <em>every detail.</em></h2>
+      <p>Complete beauty menu — from signature facials to bridal royalty. All prices in BDT.</p>
+    </div>
+    <div class="cats">
+
+      <div class="cat-card reveal">
+        <div class="cat-img">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=560&q=60&fm=webp" alt="Facial & Skin Therapy — signature deep cleansing and luxury glow treatments" loading="lazy" width="560" height="350"/>
+          <span class="cat-num">01</span>
+        </div>
+        <div class="cat-body">
+          <h3>Facial &amp; Skin Therapy</h3>
+          <ul class="cat-list">
+            <li><span class="svc">Signature Deep Cleansing Facial</span><span class="price">৳3,000</span></li>
+            <li><span class="svc">24K Gold Luxury Facial</span><span class="price">৳4,500</span></li>
+            <li><span class="svc">Diamond Glow Facial</span><span class="price">৳5,000</span></li>
+            <li><span class="svc">Korean Glass Skin Facial</span><span class="price">৳5,500</span></li>
+            <li><span class="svc">HydraFacial Treatment</span><span class="price">৳6,000</span></li>
+            <li><span class="svc">Vitamin C Brightening Facial</span><span class="price">৳4,000</span></li>
+            <li><span class="svc">Anti-Aging Collagen Facial</span><span class="price">৳5,500</span></li>
+            <li><span class="svc">Acne Control Skin Therapy</span><span class="price">৳3,500</span></li>
+            <li><span class="svc">Luxury Oxygen Facial</span><span class="price">৳5,000</span></li>
+          </ul>
+          <div class="cat-cta"><a href="#contact" class="sel-btn">Book <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        </div>
+      </div>
+
+      <div class="cat-card reveal d-1">
+        <div class="cat-img">
+          <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=560&q=60&fm=webp" alt="Premium Hair Studio — haircuts, keratin, nanoplastia and balayage services" loading="lazy" width="560" height="350"/>
+          <span class="cat-num">02</span>
+        </div>
+        <div class="cat-body">
+          <h3>Premium Hair Studio</h3>
+          <ul class="cat-list">
+            <li><span class="svc">Signature Haircut</span><span class="price">৳1,200</span></li>
+            <li><span class="svc">Luxury Hair Spa</span><span class="price">৳2,500</span></li>
+            <li><span class="svc">Keratin Treatment</span><span class="price">৳8,000</span></li>
+            <li><span class="svc">Hair Botox Treatment</span><span class="price">৳9,000</span></li>
+            <li><span class="svc">Nanoplastia Treatment</span><span class="price">৳12,000</span></li>
+            <li><span class="svc">Hair Smoothening</span><span class="price">৳7,000</span></li>
+            <li><span class="svc">Professional Hair Colour</span><span class="price">৳4,000</span></li>
+            <li><span class="svc">Balayage &amp; Highlights</span><span class="price">৳8,000</span></li>
+            <li><span class="svc">Scalp Detox Therapy</span><span class="price">৳3,000</span></li>
+            <li><span class="svc">Premium Hair Styling</span><span class="price">৳2,000</span></li>
+          </ul>
+          <div class="cat-cta"><a href="#contact" class="sel-btn">Book <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        </div>
+      </div>
+
+      <div class="cat-card reveal d-2">
+        <div class="cat-img">
+          <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=560&q=60&fm=webp" alt="Bridal & Makeup Studio — premium bridal, HD and airbrush makeup services" loading="lazy" width="560" height="350"/>
+          <span class="cat-num">03</span>
+        </div>
+        <div class="cat-body">
+          <h3>Bridal &amp; Makeup Studio</h3>
+          <ul class="cat-list">
+            <li><span class="svc">Signature Party Makeup</span><span class="price">৳5,000</span></li>
+            <li><span class="svc">HD Makeup</span><span class="price">৳8,000</span></li>
+            <li><span class="svc">Airbrush Makeup</span><span class="price">৳10,000</span></li>
+            <li><span class="svc">Engagement Makeup</span><span class="price">৳12,000</span></li>
+            <li><span class="svc">Reception Makeup</span><span class="price">৳15,000</span></li>
+            <li><span class="svc">Premium Bridal Makeup</span><span class="price">৳25,000</span></li>
+            <li><span class="svc">Royal Bridal Makeup</span><span class="price">৳40,000</span></li>
+            <li><span class="svc">Bridal Hairstyling</span><span class="price">৳3,000</span></li>
+            <li><span class="svc">Saree Draping</span><span class="price">৳1,000</span></li>
+          </ul>
+          <div class="cat-cta"><a href="#contact" class="sel-btn">Book <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        </div>
+      </div>
+
+      <div class="cat-card reveal">
+        <div class="cat-img">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=560&q=60&fm=webp" alt="Luxury Nail Lounge — manicure, pedicure, gel, acrylic extensions and nail art" loading="lazy" width="560" height="350"/>
+          <span class="cat-num">04</span>
+        </div>
+        <div class="cat-body">
+          <h3>Luxury Nail Lounge</h3>
+          <ul class="cat-list">
+            <li><span class="svc">Signature Manicure</span><span class="price">৳1,200</span></li>
+            <li><span class="svc">Luxury Pedicure</span><span class="price">৳1,800</span></li>
+            <li><span class="svc">Gel Polish</span><span class="price">৳1,200</span></li>
+            <li><span class="svc">Acrylic Nail Extensions</span><span class="price">৳3,500</span></li>
+            <li><span class="svc">Gel Nail Extensions</span><span class="price">৳4,000</span></li>
+            <li><span class="svc">Premium Nail Art</span><span class="price">৳1,500</span></li>
+            <li><span class="svc">French Nail Art</span><span class="price">৳1,800</span></li>
+            <li><span class="svc">Nail Spa Therapy</span><span class="price">৳2,000</span></li>
+          </ul>
+          <div class="cat-cta"><a href="#contact" class="sel-btn">Book <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        </div>
+      </div>
+
+      <div class="cat-card reveal d-1">
+        <div class="cat-img">
+          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=560&q=60&fm=webp" alt="Waxing & Grooming — threading, Rica wax and body grooming services" loading="lazy" width="560" height="350"/>
+          <span class="cat-num">05</span>
+        </div>
+        <div class="cat-body">
+          <h3>Waxing &amp; Grooming</h3>
+          <ul class="cat-list">
+            <li><span class="svc">Full Face Threading</span><span class="price">৳600</span></li>
+            <li><span class="svc">Eyebrow Shaping</span><span class="price">৳250</span></li>
+            <li><span class="svc">Full Arm Rica Wax</span><span class="price">৳1,500</span></li>
+            <li><span class="svc">Full Leg Rica Wax</span><span class="price">৳2,000</span></li>
+            <li><span class="svc">Underarm Rica Wax</span><span class="price">৳600</span></li>
+            <li><span class="svc">Full Body Rica Wax</span><span class="price">৳6,000</span></li>
+            <li><span class="svc">Full Body Wax</span><span class="price">৳4,500</span></li>
+          </ul>
+          <div class="cat-cta"><a href="#contact" class="sel-btn">Book <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        </div>
+      </div>
+
+      <div class="cat-card reveal d-2">
+        <div class="cat-img">
+          <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=560&q=60&fm=webp" alt="Body Spa & Relaxation — aromatherapy, Swedish massage, body scrub and reflexology" loading="lazy" width="560" height="350"/>
+          <span class="cat-num">06</span>
+        </div>
+        <div class="cat-body">
+          <h3>Body Spa &amp; Relaxation</h3>
+          <ul class="cat-list">
+            <li><span class="svc">Aromatherapy Massage (60 min)</span><span class="price">৳4,000</span></li>
+            <li><span class="svc">Swedish Relaxation Massage (60 min)</span><span class="price">৳4,500</span></li>
+            <li><span class="svc">Luxury Body Scrub</span><span class="price">৳3,000</span></li>
+            <li><span class="svc">Full Body Polish</span><span class="price">৳4,500</span></li>
+            <li><span class="svc">Signature Body Spa</span><span class="price">৳6,000</span></li>
+            <li><span class="svc">Foot Reflexology (30 min)</span><span class="price">৳1,800</span></li>
+          </ul>
+          <div class="cat-cta"><a href="#contact" class="sel-btn">Book <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VIP -->
+<section class="sec vip-section" id="vip">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Exclusive VIP Packages</div>
+      <h2>Curated for <em>the extraordinary.</em></h2>
+      <p>Three signature packages — bundled luxury, one price.</p>
+    </div>
+    <div class="vip-wrap">
+      <div class="vip-card reveal">
+        <div class="vip-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/></svg>
+        </div>
+        <div class="vip-title">The Glow Package</div>
+        <div class="vip-sub">Facial · Hair · Nails</div>
+        <div class="vip-price">৳7,999<small>BDT</small></div>
+        <div class="vip-divider"></div>
+        <ul class="vip-list">
+          <li><span class="check">✓</span><div>Signature Facial</div></li>
+          <li><span class="check">✓</span><div>Luxury Hair Spa</div></li>
+          <li><span class="check">✓</span><div>Manicure</div></li>
+          <li><span class="check">✓</span><div>Pedicure</div></li>
+        </ul>
+        <a href="#contact" class="btn btn-primary" data-package="The Glow Package|৳7,999">Book This Package</a>
+      </div>
+      <div class="vip-card featured reveal d-1">
+        <div class="vip-badge">Most Popular</div>
+        <div class="vip-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l3 3 6-6 6 6 3-3v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </div>
+        <div class="vip-title">Royal Makeover</div>
+        <div class="vip-sub">Full Transformation</div>
+        <div class="vip-price">৳14,999<small>BDT</small></div>
+        <div class="vip-divider"></div>
+        <ul class="vip-list">
+          <li><span class="check">✓</span><div>HydraFacial</div></li>
+          <li><span class="check">✓</span><div>HD Party Makeup</div></li>
+          <li><span class="check">✓</span><div>Premium Hair Styling</div></li>
+          <li><span class="check">✓</span><div>Luxury Nail Care</div></li>
+        </ul>
+        <a href="#contact" class="btn btn-gold" data-package="Royal Makeover|৳14,999">Book This Package</a>
+      </div>
+      <div class="vip-card reveal d-2">
+        <div class="vip-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.5 7h7.5l-6 4.5 2.5 7.5L12 16l-6.5 5 2.5-7.5L2 9h7.5z"/></svg>
+        </div>
+        <div class="vip-title">Bridal Royal Experience</div>
+        <div class="vip-sub">The Full Bridal Journey</div>
+        <div class="vip-price">৳49,999<small>BDT</small></div>
+        <div class="vip-divider"></div>
+        <ul class="vip-list">
+          <li><span class="check">✓</span><div>Premium Bridal Makeup</div></li>
+          <li><span class="check">✓</span><div>Luxury Facial</div></li>
+          <li><span class="check">✓</span><div>Hair Spa &amp; Styling</div></li>
+          <li><span class="check">✓</span><div>Manicure &amp; Pedicure</div></li>
+          <li><span class="check">✓</span><div>Bridal Consultation</div></li>
+        </ul>
+        <a href="#contact" class="btn btn-primary" data-package="Bridal Royal Experience|৳49,999">Book This Package</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer" id="offer">
+  <div class="wrap">
+    <div class="offer-eyebrow reveal">Studio Opening · Limited Time</div>
+    <div class="offer-script reveal d-1">Welcome Offer</div>
+    <div class="offer-percent reveal d-2">20%</div>
+    <div class="offer-sub reveal d-3">Off on all salon services</div>
+    <a href="#contact" class="btn reveal d-4">Claim This Offer</a>
+  </div>
+</section>
+
+<!-- CONTACT / APPOINTMENT -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="sec-eyebrow" style="background:linear-gradient(135deg,rgba(197,161,93,.20),rgba(197,161,93,.08));color:var(--gold-soft);border-color:rgba(197,161,93,.38)">Get in Touch</div>
+      <h2>Let's make you <em>sparkle.</em></h2>
+      <p class="lead">Book via WhatsApp or call us directly — we'll confirm your appointment instantly.</p>
+
+      <!-- SF Contact Button -->
+      <a href="https://wa.me/8801650078928?text=Hello%20SPARKLE%20BY%20FIONA!%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener" class="sf-contact-btn" aria-label="Contact us on WhatsApp">
+        <span class="sf-logo">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#F0E3C1"/>
+                <stop offset="0.5" stop-color="#D4B876"/>
+                <stop offset="1" stop-color="#A17A3A"/>
+              </linearGradient>
+            </defs>
+            <text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="url(#lg3)" letter-spacing="-1">SF</text>
+          </svg>
+        </span>
+        <span class="sf-text">
+          <small>Contact Us</small>
+          <b>01650078928</b>
+        </span>
+        <span class="arrow">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+
+      <!-- Social icons FIXED size -->
+      <div class="social-row">
+        <a href="https://wa.me/8801650078928" target="_blank" rel="noopener" class="social-icon wa" aria-label="Chat on WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.92 11.83L4 20l4.3-1.13a7.9 7.9 0 0 0 3.75.95h.01a7.93 7.93 0 0 0 5.54-13.5zM12.06 18.5a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.55.67.68-2.49-.16-.26a6.58 6.58 0 1 1 12.2-3.48 6.6 6.6 0 0 1-6.57 6.62zm3.62-4.94c-.2-.1-1.17-.58-1.35-.65s-.31-.1-.44.1-.51.65-.62.78-.23.15-.42.05a5.4 5.4 0 0 1-2.66-2.32c-.2-.35.2-.32.57-1.07a.36.36 0 0 0 0-.34c-.05-.1-.44-1.07-.6-1.46s-.32-.33-.44-.34h-.38a.72.72 0 0 0-.52.24 2.2 2.2 0 0 0-.68 1.63 3.83 3.83 0 0 0 .8 2.02 8.72 8.72 0 0 0 3.34 2.95c1.99.78 1.99.52 2.35.49a1.99 1.99 0 0 0 1.3-.92 1.63 1.63 0 0 0 .11-.92c-.05-.08-.18-.13-.37-.23z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/share/1FMFqxMyfX/" target="_blank" rel="noopener" class="social-icon fb" aria-label="Facebook page">
+          <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95C18.05 21.45 22 17.2 22 12z"/></svg>
+        </a>
+      </div>
+
+      <div class="contact-info">
+        <div><svg viewBox="0 0 24 24"><path d="M12 21s-8-7-8-13a8 8 0 1 1 16 0c0 6-8 13-8 13z"/><circle cx="12" cy="8" r="2.5"/></svg><span>Gulshan 2, Dhaka, Bangladesh</span></div>
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Open daily · 10:00 AM – 9:00 PM</span></div>
+      </div>
+    </div>
+
+    <form class="contact-form reveal d-1" id="book" novalidate>
+      <h3>Appointment</h3>
+      <div class="field">
+        <label for="f-name"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Full Name</label>
+        <input id="f-name" type="text" placeholder="Your name" required autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="f-phone"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Phone</label>
+        <input id="f-phone" type="tel" placeholder="01XXXXXXXXX" required autocomplete="tel" />
+      </div>
+      <div class="field">
+        <label for="f-package"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 7h7.5l-6 4.5 2.5 7.5L12 16l-6.5 5 2.5-7.5L2 9h7.5z"/></svg> Select Package / Service</label>
+        <select id="f-package" required>
+          <option value="">Choose one</option>
+          <optgroup label="VIP Packages">
+            <option value="The Glow Package|৳7,999">The Glow Package — ৳7,999</option>
+            <option value="Royal Makeover|৳14,999">Royal Makeover — ৳14,999</option>
+            <option value="Bridal Royal Experience|৳49,999">Bridal Royal Experience — ৳49,999</option>
+          </optgroup>
+          <optgroup label="Facial & Skin Therapy">
+            <option value="Signature Deep Cleansing Facial|৳3,000">Signature Deep Cleansing Facial — ৳3,000</option>
+            <option value="24K Gold Luxury Facial|৳4,500">24K Gold Luxury Facial — ৳4,500</option>
+            <option value="Diamond Glow Facial|৳5,000">Diamond Glow Facial — ৳5,000</option>
+            <option value="Korean Glass Skin Facial|৳5,500">Korean Glass Skin Facial — ৳5,500</option>
+            <option value="HydraFacial Treatment|৳6,000">HydraFacial Treatment — ৳6,000</option>
+            <option value="Vitamin C Brightening Facial|৳4,000">Vitamin C Brightening Facial — ৳4,000</option>
+            <option value="Anti-Aging Collagen Facial|৳5,500">Anti-Aging Collagen Facial — ৳5,500</option>
+            <option value="Acne Control Skin Therapy|৳3,500">Acne Control Skin Therapy — ৳3,500</option>
+            <option value="Luxury Oxygen Facial|৳5,000">Luxury Oxygen Facial — ৳5,000</option>
+          </optgroup>
+          <optgroup label="Premium Hair Studio">
+            <option value="Signature Haircut|৳1,200">Signature Haircut — ৳1,200</option>
+            <option value="Luxury Hair Spa|৳2,500">Luxury Hair Spa — ৳2,500</option>
+            <option value="Keratin Treatment|৳8,000">Keratin Treatment — ৳8,000</option>
+            <option value="Hair Botox Treatment|৳9,000">Hair Botox Treatment — ৳9,000</option>
+            <option value="Nanoplastia Treatment|৳12,000">Nanoplastia Treatment — ৳12,000</option>
+            <option value="Hair Smoothening|৳7,000">Hair Smoothening — ৳7,000</option>
+            <option value="Professional Hair Colour|৳4,000">Professional Hair Colour — ৳4,000</option>
+            <option value="Balayage & Highlights|৳8,000">Balayage & Highlights — ৳8,000</option>
+            <option value="Scalp Detox Therapy|৳3,000">Scalp Detox Therapy — ৳3,000</option>
+            <option value="Premium Hair Styling|৳2,000">Premium Hair Styling — ৳2,000</option>
+          </optgroup>
+          <optgroup label="Bridal & Makeup Studio">
+            <option value="Signature Party Makeup|৳5,000">Signature Party Makeup — ৳5,000</option>
+            <option value="HD Makeup|৳8,000">HD Makeup — ৳8,000</option>
+            <option value="Airbrush Makeup|৳10,000">Airbrush Makeup — ৳10,000</option>
+            <option value="Engagement Makeup|৳12,000">Engagement Makeup — ৳12,000</option>
+            <option value="Reception Makeup|৳15,000">Reception Makeup — ৳15,000</option>
+            <option value="Premium Bridal Makeup|৳25,000">Premium Bridal Makeup — ৳25,000</option>
+            <option value="Royal Bridal Makeup|৳40,000">Royal Bridal Makeup — ৳40,000</option>
+            <option value="Bridal Hairstyling|৳3,000">Bridal Hairstyling — ৳3,000</option>
+            <option value="Saree Draping|৳1,000">Saree Draping — ৳1,000</option>
+          </optgroup>
+          <optgroup label="Luxury Nail Lounge">
+            <option value="Signature Manicure|৳1,200">Signature Manicure — ৳1,200</option>
+            <option value="Luxury Pedicure|৳1,800">Luxury Pedicure — ৳1,800</option>
+            <option value="Gel Polish|৳1,200">Gel Polish — ৳1,200</option>
+            <option value="Acrylic Nail Extensions|৳3,500">Acrylic Nail Extensions — ৳3,500</option>
+            <option value="Gel Nail Extensions|৳4,000">Gel Nail Extensions — ৳4,000</option>
+            <option value="Premium Nail Art|৳1,500">Premium Nail Art — ৳1,500</option>
+            <option value="French Nail Art|৳1,800">French Nail Art — ৳1,800</option>
+            <option value="Nail Spa Therapy|৳2,000">Nail Spa Therapy — ৳2,000</option>
+          </optgroup>
+          <optgroup label="Waxing & Grooming">
+            <option value="Full Face Threading|৳600">Full Face Threading — ৳600</option>
+            <option value="Eyebrow Shaping|৳250">Eyebrow Shaping — ৳250</option>
+            <option value="Full Arm Rica Wax|৳1,500">Full Arm Rica Wax — ৳1,500</option>
+            <option value="Full Leg Rica Wax|৳2,000">Full Leg Rica Wax — ৳2,000</option>
+            <option value="Underarm Rica Wax|৳600">Underarm Rica Wax — ৳600</option>
+            <option value="Full Body Rica Wax|৳6,000">Full Body Rica Wax — ৳6,000</option>
+            <option value="Full Body Wax|৳4,500">Full Body Wax — ৳4,500</option>
+          </optgroup>
+          <optgroup label="Body Spa & Relaxation">
+            <option value="Aromatherapy Massage|৳4,000">Aromatherapy Massage — ৳4,000</option>
+            <option value="Swedish Relaxation Massage|৳4,500">Swedish Relaxation Massage — ৳4,500</option>
+            <option value="Luxury Body Scrub|৳3,000">Luxury Body Scrub — ৳3,000</option>
+            <option value="Full Body Polish|৳4,500">Full Body Polish — ৳4,500</option>
+            <option value="Signature Body Spa|৳6,000">Signature Body Spa — ৳6,000</option>
+            <option value="Foot Reflexology|৳1,800">Foot Reflexology — ৳1,800</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="field">
+        <label><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Preferred Date</label>
+        <div class="dp-wrap">
+          <svg class="dp-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <button type="button" class="dp-display empty" id="dateDisplay" aria-haspopup="dialog">Select a date</button>
+          <svg class="dp-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          <input type="hidden" id="f-date" required>
+          <div class="dp-popup" id="datePopup" role="dialog" aria-label="Select date">
+            <div class="dp-header">
+              <button type="button" class="dp-nav" id="prevMonth" aria-label="Previous month">
+                <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <div class="dp-title" id="monthLabel">January 2025</div>
+              <button type="button" class="dp-nav" id="nextMonth" aria-label="Next month">
+                <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+            <div class="dp-weekdays">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="dp-grid" id="dateGrid"></div>
+            <div class="dp-footer">
+              <button type="button" class="quick-btn" data-quick="today">Today</button>
+              <button type="button" class="quick-btn" data-quick="tomorrow">Tomorrow</button>
+              <button type="button" class="quick-btn" data-quick="weekend">This Weekend</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Preferred Time</label>
+        <input type="hidden" id="f-time" required>
+        <div class="time-chips" id="timeChips">
+          <button type="button" class="time-chip" data-time="10:00">10:00 AM</button>
+          <button type="button" class="time-chip" data-time="11:00">11:00 AM</button>
+          <button type="button" class="time-chip" data-time="12:00">12:00 PM</button>
+          <button type="button" class="time-chip" data-time="14:00">2:00 PM</button>
+          <button type="button" class="time-chip" data-time="16:00">4:00 PM</button>
+          <button type="button" class="time-chip" data-time="18:00">6:00 PM</button>
+          <button type="button" class="time-chip" data-time="19:00">7:00 PM</button>
+          <button type="button" class="time-chip" data-time="20:00">8:00 PM</button>
+          <button type="button" class="time-chip" data-time="20:30">8:30 PM</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-notes"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> Additional Message</label>
+        <textarea id="f-notes" rows="3" placeholder="Anything we should know? (optional)"></textarea>
+      </div>
+      <button type="submit" class="btn btn-wa" style="width:100%">
+        <svg width="18" height="18" viewBox="0 0 24 24" style="fill:var(--gold-light)"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.92 11.83L4 20l4.3-1.13a7.9 7.9 0 0 0 3.75.95h.01a7.93 7.93 0 0 0 5.54-13.5z"/></svg>
+        Request via WhatsApp
+      </button>
+      <p class="note">Opens WhatsApp with your booking details pre-filled. Confirmation is manual.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">
+          <div class="foot-logo"><span>SF</span></div>
+          <div class="foot-brand-text"><b>SPARKLE <span class="gold">by Fiona</span></b><span>BEAUTY &amp; MAKEUP STUDIO</span></div>
+        </div>
+        <p class="foot-desc">Look Beautiful. Feel Confident. Premium beauty &amp; makeup studio in Gulshan 2, Dhaka.</p>
+      </div>
+      <div class="foot-col"><h4>Services</h4><ul>
+        <li><a href="#services">Facial &amp; Skin</a></li><li><a href="#services">Hair Studio</a></li><li><a href="#services">Bridal Makeup</a></li><li><a href="#services">Nail Lounge</a></li><li><a href="#services">Body Spa</a></li>
+      </ul></div>
+      <div class="foot-col"><h4>Visit</h4><ul>
+        <li>Gulshan 2, Dhaka</li><li>Daily · 10 AM – 9 PM</li><li><a href="tel:+8801650078928">01650078928</a></li>
+      </ul></div>
+      <div class="foot-col"><h4>Connect</h4><ul>
+        <li><a href="#contact">Book online</a></li>
+        <li><a href="https://wa.me/8801650078928" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://www.facebook.com/share/1FMFqxMyfX/" target="_blank" rel="noopener">Facebook</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr">2025</span> Sparkle by Fiona · Beauty &amp; Makeup Studio</span>
+      <span>Designed with care · Dhaka</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CHAT — dark tile + gold bubble -->
+<a href="https://wa.me/8801650078928?text=Hello%20SPARKLE%20BY%20FIONA!%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="chat-float" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path class="bubble-fill" d="M12 3C6.9 3 2.8 7.1 2.8 12.2c0 1.8.5 3.5 1.4 5L3 21l3.9-1.2c1.4.8 3 1.2 4.8 1.2h.3c5.1 0 9.2-4.1 9.2-9.2S17.1 3 12 3z" opacity=".98"/>
+    <path class="bubble-stroke" d="M12 3C6.9 3 2.8 7.1 2.8 12.2c0 1.8.5 3.5 1.4 5L3 21l3.9-1.2c1.4.8 3 1.2 4.8 1.2h.3c5.1 0 9.2-4.1 9.2-9.2S17.1 3 12 3z"/>
+    <circle cx="8.2" cy="12.2" r="1.1" fill="#3B2E27"/>
+    <circle cx="12" cy="12.2" r="1.1" fill="#3B2E27"/>
+    <circle cx="15.8" cy="12.2" r="1.1" fill="#3B2E27"/>
+  </svg>
+</a>
+
+<script>
+(function(){
+  'use strict';
+  var yr = document.getElementById('yr');
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  var bar = document.getElementById('scrollBar');
+  var navWrap = document.getElementById('navWrap');
+  var lastY = 0, rafPending = false;
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var y = window.pageYOffset || h.scrollTop || 0;
+    if (bar) bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    if (navWrap && Math.abs(y - lastY) > 3){
+      if (y > 20) navWrap.classList.add('scrolled');
+      else navWrap.classList.remove('scrolled');
+      lastY = y;
+    }
+  }
+  window.addEventListener('scroll', function(){
+    if (!rafPending){ rafPending = true; requestAnimationFrame(function(){ onScroll(); rafPending = false; }); }
+  }, { passive: true });
+  onScroll();
+
+  var navLinkEls = document.querySelectorAll('#navLinks a[data-link]');
+  var sectionData = [];
+  navLinkEls.forEach(function(a){
+    var el = document.getElementById(a.dataset.link);
+    if (el) sectionData.push({ el: el, link: a });
+  });
+  function updateActive(){
+    if (!sectionData.length) return;
+    var y = window.pageYOffset + window.innerHeight * 0.35;
+    var active = null;
+    for (var i = 0; i < sectionData.length; i++){
+      var d = sectionData[i];
+      var top = d.el.offsetTop;
+      var bottom = top + d.el.offsetHeight;
+      if (y >= top && y < bottom){ active = d; break; }
+    }
+    navLinkEls.forEach(function(a){ a.classList.remove('active'); });
+    if (active) active.link.classList.add('active');
+  }
+  var aRaf = false;
+  window.addEventListener('scroll', function(){
+    if (!aRaf){ aRaf = true; requestAnimationFrame(function(){ updateActive(); aRaf = false; }); }
+  }, { passive: true });
+  updateActive();
+
+  document.querySelectorAll('.hr').forEach(function(el){
+    el.addEventListener('animationend', function(){ el.style.opacity = '1'; el.style.transform = 'none'; }, { once: true });
+  });
+
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && reveals.length){
+    var io = new IntersectionObserver(function(entries){
+      for (var i = 0; i < entries.length; i++){
+        if (entries[i].isIntersecting){
+          entries[i].target.classList.add('in');
+          io.unobserve(entries[i].target);
+        }
+      }
+    }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var drawer = document.getElementById('drawer');
+  var openBtn = document.getElementById('openDrawer');
+  var closeBtn = document.getElementById('closeDrawer');
+  var isOpen = false;
+  function openDrawer(){
+    if (!drawer || isOpen) return;
+    isOpen = true;
+    var sy = window.pageYOffset;
+    document.body.style.setProperty('--scroll-y', '-' + sy + 'px');
+    document.body.classList.add('no-scroll');
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+  }
+  function closeDrawer(){
+    if (!drawer || !isOpen) return;
+    isOpen = false;
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+    var sy = document.body.style.getPropertyValue('--scroll-y');
+    document.body.style.removeProperty('--scroll-y');
+    if (sy) window.scrollTo(0, parseInt(sy.replace('-', ''), 10));
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+  }
+  if (openBtn) openBtn.addEventListener('click', function(e){ e.preventDefault(); openDrawer(); });
+  if (closeBtn) closeBtn.addEventListener('click', function(e){ e.preventDefault(); closeDrawer(); });
+  if (drawer){
+    drawer.addEventListener('click', function(e){ if (e.target === drawer) closeDrawer(); });
+    drawer.querySelectorAll('a[data-nav]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var href = a.getAttribute('href');
+        closeDrawer();
+        if (href && href.startsWith('#')){
+          var target = document.querySelector(href);
+          if (target){
+            e.preventDefault();
+            setTimeout(function(){
+              var top = target.getBoundingClientRect().top + window.pageYOffset - 90;
+              window.scrollTo({ top: top, behavior: 'smooth' });
+            }, 250);
+          }
+        }
+      });
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && isOpen) closeDrawer();
+  });
+
+  document.querySelectorAll('a[href^="#"]:not([data-nav])').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var href = a.getAttribute('href');
+      if (!href || href === '#') return;
+      var target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + window.pageYOffset - 90;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+      if (history.replaceState) history.replaceState(null, '', href);
+    });
+  });
+
+  /* Package button -> preselect */
+  var packageSelect = document.getElementById('f-package');
+  document.querySelectorAll('[data-package]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var v = btn.getAttribute('data-package');
+      if (v && packageSelect){
+        Array.from(packageSelect.options).forEach(function(o){
+          if (o.value === v) packageSelect.value = v;
+        });
+      }
+    });
+  });
+
+  /* CUSTOM DATE PICKER */
+  var dateDisplay = document.getElementById('dateDisplay');
+  var datePopup = document.getElementById('datePopup');
+  var dateInput = document.getElementById('f-date');
+  var dateGrid = document.getElementById('dateGrid');
+  var monthLabel = document.getElementById('monthLabel');
+  var prevBtn = document.getElementById('prevMonth');
+  var nextBtn = document.getElementById('nextMonth');
+
+  var today = new Date();
+  today.setHours(0,0,0,0);
+  var viewYear = today.getFullYear();
+  var viewMonth = today.getMonth();
+
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  function isoLocal(d){
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function friendlyDate(d){
+    var days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return days[d.getDay()] + ', ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  function renderCalendar(){
+    var first = new Date(viewYear, viewMonth, 1);
+    var startDay = first.getDay();
+    var daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    var daysInPrevMonth = new Date(viewYear, viewMonth, 0).getDate();
+    monthLabel.textContent = MONTHS[viewMonth] + ' ' + viewYear;
+
+    var html = '';
+    for (var i = startDay - 1; i >= 0; i--){
+      html += '<button type="button" class="dp-day other-month" disabled>' + (daysInPrevMonth - i) + '</button>';
+    }
+    var selectedISO = dateInput.value;
+    for (var d = 1; d <= daysInMonth; d++){
+      var thisDate = new Date(viewYear, viewMonth, d);
+      thisDate.setHours(0,0,0,0);
+      var iso = isoLocal(thisDate);
+      var isPast = thisDate < today;
+      var isToday = thisDate.getTime() === today.getTime();
+      var isSel = iso === selectedISO;
+      var cls = 'dp-day' + (isSel ? ' selected' : '') + (isToday ? ' today' : '');
+      html += '<button type="button" class="' + cls + '" data-iso="' + iso + '"' + (isPast ? ' disabled' : '') + '>' + d + '</button>';
+    }
+    var totalCells = startDay + daysInMonth;
+    var trailing = (7 - (totalCells % 7)) % 7;
+    for (var t = 1; t <= trailing; t++){
+      html += '<button type="button" class="dp-day other-month" disabled>' + t + '</button>';
+    }
+    dateGrid.innerHTML = html;
+
+    var prevMonthDate = new Date(viewYear, viewMonth - 1, 1);
+    var thisMonthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+    prevBtn.disabled = prevMonthDate < thisMonthStart;
+  }
+
+  function selectDate(iso){
+    dateInput.value = iso;
+    var d = new Date(iso + 'T00:00:00');
+    dateDisplay.textContent = friendlyDate(d);
+    dateDisplay.classList.remove('empty');
+    datePopup.classList.remove('open');
+    renderCalendar();
+  }
+
+  if (dateDisplay && datePopup){
+    dateDisplay.addEventListener('click', function(e){
+      e.stopPropagation();
+      var isOpenPopup = datePopup.classList.contains('open');
+      if (isOpenPopup) datePopup.classList.remove('open');
+      else {
+        renderCalendar();
+        datePopup.classList.add('open');
+      }
+    });
+
+    dateGrid.addEventListener('click', function(e){
+      var btn = e.target.closest('.dp-day');
+      if (!btn || btn.disabled) return;
+      var iso = btn.getAttribute('data-iso');
+      if (iso) selectDate(iso);
+    });
+
+    prevBtn.addEventListener('click', function(){
+      viewMonth--;
+      if (viewMonth < 0){ viewMonth = 11; viewYear--; }
+      renderCalendar();
+    });
+    nextBtn.addEventListener('click', function(){
+      viewMonth++;
+      if (viewMonth > 11){ viewMonth = 0; viewYear++; }
+      renderCalendar();
+    });
+
+    datePopup.querySelectorAll('[data-quick]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var q = b.getAttribute('data-quick');
+        var d = new Date(today);
+        if (q === 'today') { /* d = today */ }
+        else if (q === 'tomorrow') d.setDate(d.getDate() + 1);
+        else if (q === 'weekend'){
+          var day = d.getDay();
+          var daysUntilSat = (6 - day + 7) % 7;
+          if (daysUntilSat === 0) daysUntilSat = 7;
+          d.setDate(d.getDate() + daysUntilSat);
+        }
+        selectDate(isoLocal(d));
+      });
+    });
+
+    document.addEventListener('click', function(e){
+      if (!datePopup.classList.contains('open')) return;
+      if (datePopup.contains(e.target) || dateDisplay.contains(e.target)) return;
+      datePopup.classList.remove('open');
+    });
+  }
+
+  /* TIME CHIPS */
+  var timeInput = document.getElementById('f-time');
+  var timeChips = document.getElementById('timeChips');
+  if (timeInput && timeChips){
+    timeChips.querySelectorAll('.time-chip').forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        timeInput.value = btn.dataset.time;
+        timeChips.querySelectorAll('.time-chip').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+      });
+    });
+  }
+
+  /* BOOKING -> WHATSAPP */
+  var WA_NUMBER = '8801650078928';
+
+  function formatDate(d){
+    if (!d) return '';
+    try {
+      var dt = new Date(d + 'T00:00:00');
+      if (isNaN(dt.getTime())) return d;
+      var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      return days[dt.getDay()] + ', ' + dt.getDate() + ' ' + months[dt.getMonth()] + ' ' + dt.getFullYear();
+    } catch(e){ return d; }
+  }
+  function formatTime(t){
+    if (!t) return '';
+    try {
+      var parts = t.split(':');
+      var h = parseInt(parts[0], 10);
+      var m = parts[1];
+      var ap = h >= 12 ? 'PM' : 'AM';
+      var h12 = h % 12; if (h12 === 0) h12 = 12;
+      return h12 + ':' + m + ' ' + ap;
+    } catch(e){ return t; }
+  }
+
+  var bookForm = document.getElementById('book');
+  if (bookForm){
+    bookForm.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var fields = bookForm.querySelectorAll('.field');
+      fields.forEach(function(f){ f.classList.remove('error'); });
+
+      var nameEl = document.getElementById('f-name');
+      var phoneEl = document.getElementById('f-phone');
+      var pkgEl = document.getElementById('f-package');
+      var dateHidden = document.getElementById('f-date');
+      var timeHidden = document.getElementById('f-time');
+      var notesEl = document.getElementById('f-notes');
+
+      var required = [
+        { el: nameEl, wrap: nameEl.closest('.field') },
+        { el: phoneEl, wrap: phoneEl.closest('.field') },
+        { el: pkgEl, wrap: pkgEl.closest('.field') },
+        { el: dateHidden, wrap: dateHidden.closest('.field') },
+        { el: timeHidden, wrap: timeHidden.closest('.field') }
+      ];
+      var firstInvalid = null;
+      required.forEach(function(r){
+        if (!r.el.value.trim()){
+          if (r.wrap) r.wrap.classList.add('error');
+          if (!firstInvalid) firstInvalid = r.el;
+        }
+      });
+      if (firstInvalid){
+        var wrap = firstInvalid.closest('.field');
+        if (wrap){
+          var rect = wrap.getBoundingClientRect();
+          if (rect.top < 100 || rect.bottom > window.innerHeight - 100){
+            var top = rect.top + window.pageYOffset - 140;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+          }
+        }
+        return;
+      }
+
+      var pkgVal = pkgEl.value;
+      var pkgName = pkgVal, pkgPrice = '';
+      if (pkgVal.indexOf('|') > -1){
+        var parts = pkgVal.split('|');
+        pkgName = parts[0];
+        pkgPrice = parts[1];
+      }
+
+      var message =
+        'Hello SPARKLE BY FIONA!\n\n' +
+        'I would like to request an appointment.\n\n' +
+        'Booking Details:\n' +
+        'Customer Name: ' + nameEl.value.trim() + '\n' +
+        'Phone Number: ' + phoneEl.value.trim() + '\n' +
+        'Selected Package: ' + pkgName + '\n' +
+        'Package Price: ' + pkgPrice + '\n' +
+        'Appointment Date: ' + formatDate(dateHidden.value) + '\n' +
+        'Preferred Time: ' + formatTime(timeHidden.value) + '\n' +
+        'Additional Message: ' + (notesEl.value.trim() || '—') + '\n\n' +
+        'Please confirm the availability of my appointment.\n\n' +
+        'Thank you!';
+
+      var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message);
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+})();
+</script>
+</body>
+</html>
